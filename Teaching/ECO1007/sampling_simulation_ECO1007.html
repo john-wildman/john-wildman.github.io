@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampling distributions | ECO1007: Statistics for Economics</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#182d40;background:#f6f8fa;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:30px 34px}header small{letter-spacing:.13em;color:#466279;font-weight:650}h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.025em}p{line-height:1.6;margin:8px 0 20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}button,select{font:inherit;border:1px solid #b7c6d2;border-radius:7px;background:white;color:inherit;padding:10px 14px;min-height:44px}button{cursor:pointer}button:hover{background:#e9f0f5}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{background:#183e5c;color:white;border-color:#183e5c}button:focus-visible,select:focus-visible{outline:3px solid #d08225;outline-offset:3px}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;border-block:1px solid #d6e0e7;padding:16px 0}.controls label{display:grid;gap:6px;font-size:14px}h2{font-size:23px;margin:24px 0 8px}h3{font-size:17px;margin:0 0 8px}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.plots.four{grid-template-columns:repeat(2,minmax(0,1fr))}.plots.two{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{min-width:0}.plot svg{display:block;width:100%;height:290px;background:white;border-radius:6px}.caption{font-size:14px;line-height:1.55;min-height:44px;margin:9px 0 18px}.readout{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;margin:18px 0;line-height:1.8}.note{padding:14px 18px;background:#e8eff5;border-left:4px solid #2368a0;line-height:1.6;margin-top:18px}.foot{font-size:13px;color:#4e6578;margin-top:28px}#status{font-size:14px;min-height:23px;margin:10px 0}.key{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin:14px 0}.key span:before{content:'';display:inline-block;width:22px;border-top:2px dashed #182d40;vertical-align:middle;margin-right:7px}.key .sample:before{border-top:3px solid #c06421}.key .more:before{border-top:3px solid #2368a0}.key .less:before{border-top:3px solid #c06421}@media(max-width:850px){.plots{grid-template-columns:1fr}.plots.four,.plots.two{grid-template-columns:1fr}main{padding:22px 16px}h1{font-size:28px}.plot svg{height:285px}}
+.readout{white-space:pre-line}.controls[hidden]{display:none}.key .population:before{display:none}
+.plots.sampling{grid-template-rows:auto 290px auto;row-gap:0}.plots.sampling>.plot{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+</style></head><body><main>
+<header><small>ECO1007: Statistics for Economics · SAMPLING DISTRIBUTIONS</small><h1>Sampling distributions</h1><p>Draw people from a fictional age population, calculate an estimate, and repeat. The target is the population mean age, <strong>μ = 41.95 years</strong>.</p></header>
+<nav aria-label="Concept"><button aria-pressed="true" data-mode="sampling">1. Repeated sampling</button><button aria-pressed="false" data-mode="size">2. Sample size</button><button aria-pressed="false" data-mode="properties">3. Bias & consistency</button><button aria-pressed="false" data-mode="efficiency">4. Efficiency & standard errors</button></nav>
+<div class="controls"><label>People per sample, n<select id="n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option><option>25</option><option selected>100</option><option>400</option><option>1000</option></select></label><button id="one" class="primary">Draw one sample</button><button id="fifty">Add 50 samples</button><button id="many">Add 1,000 samples</button><button id="animate">Restart and watch 50 samples</button><button id="reset">Clear samples</button></div>
+<div id="status" role="status" aria-live="polite"></div><h2 id="heading"></h2><p id="intro"></p><div class="readout" id="readout"></div><div class="key" id="key"></div><section id="plots" class="plots" aria-label="Simulation graphs"></section><div id="lesson" class="note"></div>
+<p class="foot">Teaching example, not UK demographic data. Ages are integers 0–90: 22% of the population is 0–19, 58% is 20–64, and 20% is 65–90; ages are equally likely within each band. Each draw is independent, with replacement. Population SD σ = <span id="pop-sd"></span> years. Simulated histograms approximate sampling distributions. Fixed seed: 23092026; Restart reproduces the sequence for the selected n. Runs require no internet connection.</p>
+</main><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), mu=41.95;
+const ages=Array.from({length:91},(_,i)=>i),probs=ages.map(a=>a<20?.22/20:a<65?.58/45:.20/26);
+const sigma=Math.sqrt(ages.reduce((s,a,i)=>s+(a-mu)**2*probs[i],0));
+$('pop-sd').textContent=sigma.toFixed(2);
+let seed=23092026,mode='sampling',n=100,rows=[],latest=[],timer=null;
+const maxR=50000,colors={blue:'#2368a0',orange:'#c06421',teal:'#168478',purple:'#79509a',ink:'#182d40'};
+function random(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function person(){const u=random();return u<.22?Math.min(19,Math.floor(u/.22*20)):u<.80?20+Math.min(44,Math.floor((u-.22)/.58*45)):65+Math.min(25,Math.floor((u-.80)/.20*26));}
+function draw(){let sum=0,sq=0,part=0;const d=[],k=Math.max(1,Math.floor(n/4));for(let i=0;i<n;i++){const x=person();d.push(x);sum+=x;sq+=x*x;if(i<k)part+=x;}const mean=sum/n,se=n>1?Math.sqrt(Math.max(0,(sq-sum*sum/n)/(n-1))/n):null;return{d,mean,se,first:d[0],part:part/k};}
+function add(b){for(let i=0;i<b&&rows.length<maxR;i++){const r=draw();latest=r.d;rows.push({mean:r.mean,se:r.se,first:r.first,part:r.part});}}
+function avg(v){return v.reduce((s,x)=>s+x,0)/v.length;}
+function sd(v){if(v.length<2)return null;const m=avg(v);return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1));}
+function fmt(x){return x===null?'needs 2+ samples':x.toFixed(2);}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('animate').textContent='Restart and watch 50 samples';}
+function restart(b=0){stop();seed=23092026;rows=[];latest=[];add(b);render();}
+function hist(values,lo,hi,bins,density=true){
+ if(!values.length)return [];
+ const c=Array(bins).fill(0),w=(hi-lo)/bins;
+ for(const v of values){
+  if(v<lo||v>hi)continue;
+  const position=(v-lo)/w,boundary=Math.round(position);
+  // Snap floating-point roundoff at bin edges; bins include their left edge.
+  const stable=Math.abs(position-boundary)<=8*Number.EPSILON*Math.max(1,Math.abs(position))?boundary:position;
+  c[Math.min(bins-1,Math.floor(stable))]++;
+ }
+ return c.map((y,i)=>({x:lo+i*w,w,y:density?y/(values.length*w):y}));
+}
+function node(tag,attrs={},text=''){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,String(v));if(text)el.textContent=text;return el;}
+function plot(title,series,{lo=0,hi=100,xlabel='Estimate of mean age (years)',ylabel='Density',caption='',marker=null,ymax=null}={}){
+ const box=document.createElement('article');box.className='plot';const h=document.createElement('h3');h.textContent=title;box.append(h);const svg=node('svg',{role:'img','aria-label':title+'. '+caption});box.append(svg);const cap=document.createElement('p');cap.className='caption';cap.textContent=caption;box.append(cap);$('plots').append(box);
+ const W=Math.max(270,box.clientWidth),H=290,L=54,R=14,T=26,B=52,pw=W-L-R,ph=H-T-B;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const hasData=series.some(s=>s.data.length);const rawTop=ymax||(hasData?Math.max(...series.flatMap(s=>s.data.map(d=>d.y)),.0001)*1.16:1);const countAxis=ylabel==='People';const top=countAxis?Math.max(1,Math.ceil(rawTop)):rawTop;const tickStep=countAxis?Math.max(1,Math.ceil(top/3)):null;const ticks=countAxis?Array.from({length:Math.floor(top/tickStep)+1},(_,i)=>i*tickStep):Array.from({length:4},(_,i)=>top*i/3);const X=x=>L+(x-lo)/(hi-lo)*pw,Y=y=>H-B-y/top*ph;
+ for(const y of ticks){svg.append(node('line',{x1:L,y1:Y(y),x2:W-R,y2:Y(y),stroke:'#e1e7ed'}));svg.append(node('text',{x:L-7,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:colors.ink},ylabel==='Probability (%)'?(100*y).toFixed(1):ylabel==='Density'?y.toFixed(top<.1?3:2):y.toFixed(0)));}
+ for(const s of series){for(const d of s.data){if(d.x+d.w<lo||d.x>hi)continue;const x=X(Math.max(lo,d.x)),right=X(Math.min(hi,d.x+d.w));svg.append(node('rect',{x,y:Y(d.y),width:Math.max(0,right-x-0.5),height:H-B-Y(d.y),fill:s.color,'fill-opacity':series.length>1?.48:.85}));}}
+ svg.append(node('line',{x1:X(mu),x2:X(mu),y1:T,y2:H-B,stroke:colors.ink,'stroke-width':2,'stroke-dasharray':'5 4'}));
+ if(!hasData)svg.append(node('text',{x:L+pw/2,y:T+ph/2,'text-anchor':'middle','font-size':14,fill:colors.ink},'No samples yet. Draw a sample to begin.'));
+ if(marker!==null){
+  const data=series.find(s=>s.color===colors.blue)?.data;
+  if(data?.length){
+   const w=data[0].w,position=(marker-data[0].x)/w,boundary=Math.round(position);
+   // Use the histogram's bin-edge rule so the marker matches the bar containing its value.
+   const stable=Math.abs(position-boundary)<=8*Number.EPSILON*Math.max(1,Math.abs(position))?boundary:position;
+   const bin=marker>=data[0].x&&marker<=data[data.length-1].x+w?data[Math.min(data.length-1,Math.floor(stable))]:null;
+   if(bin&&bin.y>0)svg.append(node('line',{x1:X(marker),x2:X(marker),y1:Y(bin.y),y2:H-B,stroke:colors.orange,'stroke-width':3}));
+  }
+ }
+ for(let j=0;j<=4;j++){const x=lo+(hi-lo)*j/4;svg.append(node('text',{x:X(x),y:H-B+20,'text-anchor':'middle','font-size':12,fill:colors.ink},Number.isInteger(x)?String(x):x.toFixed(1)));}
+ svg.append(node('text',{x:L,y:15,'font-size':12,fill:colors.ink},ylabel));svg.append(node('text',{x:L+pw/2,y:H-8,'text-anchor':'middle','font-size':12,fill:colors.ink},xlabel));
+}
+function render(){
+ document.querySelector('.controls').hidden=mode==='size';
+ $('plots').replaceChildren();$('plots').className='plots';const R=rows.length,m=rows.map(r=>r.mean),last=rows[R-1],k=Math.max(1,Math.floor(n/4));
+ $('status').textContent=`${R.toLocaleString()} ${R===1?'replication':'replications'} (R); ${n} ${n===1?'person':'people'} per sample (n)${R===maxR?'; Maximum reached; restart to continue.':''}`;
+ $('one').disabled=R>=maxR||mode==='size';$('fifty').disabled=R>=maxR||mode==='size';$('many').disabled=R>=maxR||mode==='size';$('animate').disabled=mode==='size';$('reset').disabled=mode==='size';$('n').disabled=mode==='size';
+ $('key').innerHTML='<span class="population">Population mean μ = 41.95</span>';
+ if(mode==='size')$('status').textContent='10,000 replications (R) for each sample size: n = 25, 100 and 400';
+ if(mode==='sampling'){
+  $('plots').classList.add('sampling');
+  $('heading').textContent='repeated sampling';$('intro').textContent='Each replication draws a fresh sample of n people and contributes one sample mean to Graphic 03. Compare horizontal spread; the vertical scales use different units.';
+  $('readout').textContent=`Expected value: E[X̄] = ${mu.toFixed(2)} years\n`+(R?`Latest sample mean: ${last.mean.toFixed(2)} years\nMean of the R = ${R.toLocaleString()} sample means: ${avg(m).toFixed(2)} years`:'No samples drawn yet. Draw one sample to begin.');
+  if(R)$('key').innerHTML+='<span class="sample">Latest sample mean (Graphics 02 and 03)</span>';
+  plot('Graphic 01: The population distribution of ages',[{data:ages.map((x,i)=>({x,w:1,y:probs[i]})),color:colors.teal}],{lo:0,hi:91,xlabel:'Individual age (years)',ylabel:'Probability (%)',caption:`Fixed population: μ = 41.95; σ = ${sigma.toFixed(2)} years.`});
+  plot('Graphic 02: The ages in the latest sample',[{data:hist(latest,0,95,19,false),color:colors.blue}],{lo:0,hi:95,xlabel:'Individual age (years)',ylabel:'People',marker:last?last.mean:null,caption:R?`The ${n} ages give one mean: ${last.mean.toFixed(2)} years.`:'No sample has been drawn yet.'});
+  plot('Graphic 03: The sampling distribution of the sample mean',[{data:hist(m,0,91,91),color:colors.blue}],{lo:0,hi:91,ylabel:'Density',marker:last?last.mean:null,caption:`${R.toLocaleString()} sample means. Each sample contributes one mean to this histogram. Empirical SD: ${fmt(sd(m))}; theoretical SD: ${(sigma/Math.sqrt(n)).toFixed(2)} years.`});
+  $('lesson').textContent='Increasing R reveals the sampling distribution more clearly. Increasing n makes the sample mean less variable. Click “Draw one sample” to see one sample and its mean, or “Restart and watch 50 samples” to build the histogram. “Clear samples” removes all drawn samples. With one replication, Graphic 03 contains just one sample mean; more replications build the histogram. In Graphic 03, histogram area over an interval represents the proportion of sample means in that interval.';
+ }else if(mode==='size'){
+  $('heading').textContent='sample size';$('intro').textContent='Graphics 04, 05 and 06 show the sampling distribution of the sample mean for n = 25, 100 and 400, respectively. Each uses R = 10,000 replications. All three graphs use the same horizontal and vertical scales.';
+  $('readout').innerHTML='SD of the sample mean (σ<sub>x&#772;</sub>) = σ/√n\nQuadrupling sample size halves the sampling SD';
+  for(const [i,item] of sizeData.entries())plot(`Graphic ${String(i+4).padStart(2,'0')}: n = ${item.n}`,[{data:hist(item.values,0,91,182),color:colors.blue}],{lo:20,hi:66,ymax:.37,caption:`Theoretical SD = ${(sigma/Math.sqrt(item.n)).toFixed(2)} years; simulated SD = ${sd(item.values).toFixed(2)} years. Mean of the R = 10,000 sample means: ${avg(item.values).toFixed(2)} years. All simulated means lie in the displayed range.`});
+  $('lesson').textContent='The number of replications is fixed at 10,000. Only the number of people within each sample changes. The population mean and the distribution of individual ages stay the same.';
+ }else if(mode==='properties'){
+  $('plots').className='plots four';$('heading').textContent='bias and consistency';$('intro').textContent='Change n to compare the four estimators in Graphics 07–10. Changing n clears the simulations: generate the same number of replications at each sample size (for example, R = 1,000) to compare how the distributions concentrate. Each estimator uses the same underlying samples. Horizontal scales are identical; density scales vary, so compare horizontal spread rather than bar heights.';
+  $('readout').textContent=`Sample size: n = ${n}\nFinite-sample bias of “mean + 40/n”: 40/n = ${(40/n).toFixed(2)} years`;
+  const specs=[['Sample mean',m,colors.blue,'Unbiased and consistent: centred on μ; spread shrinks with n.'],['Sample mean + 8',m.map(x=>x+8),colors.orange,'Biased and inconsistent: concentrates around μ + 8.'],['Sample mean + 40/n',m.map(x=>x+40/n),colors.purple,'Biased at every finite n; asymptotically unbiased and consistent.'],['First person’s age',rows.map(r=>r.first),colors.teal,'Unbiased but inconsistent: uses only the first age drawn in each sample and ignores the other n − 1 observations. Its sampling distribution is the population age distribution, regardless of n.']];
+  const hi=Math.max(100,Math.ceil((90+40/n)/10)*10);
+  // Whole-year bins contain the same number of possible sample means at each n.
+  for(const [i,[title,v,color,caption]]of specs.entries())plot(`Graphic ${String(i+7).padStart(2,'0')}: ${title}`, [{data:hist(v,0,hi,title==='First person’s age'?hi/5:hi),color}],{hi,caption:`${caption} ${v.length?`Mean of the R = ${R.toLocaleString()} estimates: ${avg(v).toFixed(2)} years. Empirical SD of the estimates: ${v.length>1?sd(v).toFixed(2)+' years':'needs 2+ replications'}.`:'No estimates yet. Draw samples to calculate their mean and empirical SD.'}`});
+  $('lesson').textContent='Unbiasedness means the expected estimate equals μ. Consistency means P(|estimate − μ| > ε) tends to zero for every ε > 0 as n grows. Vanishing bias together with vanishing variance is sufficient for consistency here. A finite simulation cannot prove an asymptotic property; these labels follow from the estimator formulas.';
+ }else{
+  $('plots').className='plots two';$('heading').textContent='efficiency and standard errors';$('intro').textContent=`Graphic 11 compares the mean of all ${n} people with the mean of only the first ${k}. Both estimate the same population mean and are unbiased under this sampling scheme. Graphic 12 shows the estimated standard error, s/√n, calculated from all n observations in each replication. Change n and generate new replications to compare the distributions at different sample sizes.`;
+  $('key').innerHTML+=`<span class="more">All ${n} observations</span><span class="less">First ${k} (quarter rounded down, minimum 1)</span>`;
+  $('readout').textContent=!R?'No samples drawn yet. Draw a sample to compare estimators and estimate its standard error.':n===1?`Latest sample: s and estimated SE are undefined for n = 1\nKnown SD(mean) = σ = ${sigma.toFixed(2)} years`:`Latest sample: s = ${(last.se*Math.sqrt(n)).toFixed(2)} years\nEstimated SE = s/√n = ${last.se.toFixed(2)} years\nKnown SD(mean) = ${(sigma/Math.sqrt(n)).toFixed(2)} years`;
+  plot('Graphic 11: Two unbiased estimators',[{data:hist(rows.map(r=>r.part),0,91,91),color:colors.orange},{data:hist(m,0,91,91),color:colors.blue}],{lo:0,hi:91,caption:n===1?'At n = 1, both estimators are the first person’s age; their distributions coincide.':`The first-${k} mean has ${(n/k).toFixed(2)} times the variance of the full-sample mean.`});
+  // Standard-error estimates need an axis in SE units and a reference at σ/√n.
+  plotSE(rows.map(r=>r.se),sigma/Math.sqrt(n));
+  $('lesson').textContent='For independent, identically distributed observations with finite variance, equal weights minimise variance among fixed-weight linear unbiased estimators. Efficiency requires a comparison class. The estimated SE, s/√n, has its own sampling distribution (right). The sample SD s estimates population SD σ and is generally biased downward; s² is unbiased for σ² under i.i.d. sampling. The same finite-sample bias carries through to s/√n.';
+ }
+}
+function plotSE(values,known){
+ if(!values.length){const box=document.createElement('article');box.className='plot';const h=document.createElement('h3');h.textContent='Graphic 12: The distribution of estimated standard errors';const p=document.createElement('p');p.className='caption';p.textContent='No samples drawn yet. Draw a sample to begin.';box.append(h,p);$('plots').append(box);return;}
+ if(n===1){const box=document.createElement('article');box.className='plot';const h=document.createElement('h3');h.textContent='Graphic 12: Estimated SE unavailable at n = 1';const p=document.createElement('p');p.className='caption';p.textContent='The sample variance uses the denominator n − 1. A single observation cannot provide the usual sample SD or estimated SE. The known sampling SD still exists, and repeated sample means can approximate it.';box.append(h,p);$('plots').append(box);return;}
+ const box=document.createElement('article');box.className='plot';box.innerHTML='<h3>Graphic 12: The distribution of estimated standard errors</h3>';const svg=node('svg',{role:'img','aria-label':'Histogram of estimated standard errors with reference at the known sampling standard deviation'});box.append(svg);$('plots').append(box);const W=Math.max(270,box.clientWidth),H=290,L=54,R=16,T=26,B=52;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const hi=Math.max(known*1.8,...values)*1.02,data=hist(values,0,hi,32,false),top=Math.max(...data.map(d=>d.y))*1.15,X=x=>L+x/hi*(W-L-R),Y=y=>H-B-y/top*(H-T-B);
+ for(let j=0;j<=3;j++){const y=top*j/3;svg.append(node('line',{x1:L,x2:W-R,y1:Y(y),y2:Y(y),stroke:'#e1e7ed'}));svg.append(node('text',{x:L-7,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:colors.ink},y.toFixed(0)));}
+ for(const d of data)svg.append(node('rect',{x:X(d.x),y:Y(d.y),width:Math.max(0,X(d.w)-X(0)-1),height:H-B-Y(d.y),fill:colors.teal}));
+ svg.append(node('line',{x1:X(known),x2:X(known),y1:T,y2:H-B,stroke:colors.ink,'stroke-width':2,'stroke-dasharray':'5 4'}));
+ for(let j=0;j<=4;j++){const x=hi*j/4;svg.append(node('text',{x:X(x),y:H-B+20,'text-anchor':'middle','font-size':12,fill:colors.ink},x.toFixed(1)));}
+ svg.append(node('text',{x:L,y:15,'font-size':12,fill:colors.ink},'Samples'));svg.append(node('text',{x:(L+W-R)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:colors.ink},'Estimated SE = s/√n (years)'));
+ const p=document.createElement('p');p.className='caption';p.textContent=`Dashed line here: known SD(mean) = ${known.toFixed(2)}. Mean estimated SE = ${avg(values).toFixed(2)} years. The SE estimate varies across samples.`;box.append(p);
+}
+// Reproducible fixed comparisons; preserve the main experiment's random stream.
+const sizeData=[];const savedSeed=seed;
+for(const nn of [25,100,400]){n=nn;seed=23092026+nn;const values=[];for(let j=0;j<10000;j++)values.push(draw().mean);sizeData.push({n:nn,values});}
+n=100;seed=savedSeed;
+function resetSampleSize(){n=100;$('n').value='100';restart();}
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{if(mode===b.dataset.mode)return;mode=b.dataset.mode;for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el===b));resetSampleSize();});
+$('n').addEventListener('change',()=>{n=Number($('n').value);restart();});
+$('one').addEventListener('click',()=>{stop();add(1);render();});$('fifty').addEventListener('click',()=>{stop();add(50);render();});$('many').addEventListener('click',()=>{stop();add(1000);render();});$('reset').addEventListener('click',()=>restart());
+$('animate').addEventListener('click',()=>{if(timer){stop();return;}restart();let count=0;$('animate').textContent='Pause';timer=setInterval(()=>{add(1);count++;render();if(count>=50)stop();},250);});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(render,120);});
+// Reset after the browser restores saved form values on load or history navigation.
+window.addEventListener('pageshow',resetSampleSize);
+resetSampleSize();
+})();
+</script></body></html>
