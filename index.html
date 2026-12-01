@@ -83,25 +83,50 @@
       color: var(--muted);
     }
 
-    .headshot {
+    .profile-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 34%, 17rem);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.profile-header h1 {
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+}
+
+.headshot {
   display: block;
-  width: 150px;
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  margin-bottom: 1.5rem;
   border-radius: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    grid-template-columns: 1fr;
+  }
+
+  .headshot {
+    max-width: 18rem;
+  }
+}
 }
     
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <img class="headshot" src="john-wildman.jpg" alt="Portrait of John Wildman">
-      <h1>Professor John Wildman</h1>
-      <p class="title">Peter &amp; Norah Lomas Chair in Economics</p>
-      <p>Newcastle University</p>
-    </header>
+    
+    <header class="profile-header">
+  <div>
+    <h1>Professor John Wildman</h1>
+    <p class="title">Peter &amp; Norah Lomas Chair in Economics</p>
+    <p>Newcastle University</p>
+  </div>
+
+  <img class="headshot" src="john-wildman.jpg"
+       alt="John Wildman giving a presentation">
+</header>
 
     <nav aria-label="Teaching and research">
       <a href="teaching.html">
