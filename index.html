@@ -1,15 +1,112 @@
-HTML
-Professor John Wildman
-Peter & Norah Lomas Chair in Economics, Newcastle University.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professor John Wildman | Newcastle University</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f8f7f3;
+      --text: #17252c;
+      --muted: #46555b;
+      --accent: #145c57;
+      --line: #d5dedb;
+    }
 
-Teaching
-Stage 1 Statistics Simulation
+    body {
+      margin: 0;
+      border-top: 6px solid var(--accent);
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
 
-Research
-Health economics, labour markets, wellbeing and public policy.
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 10vw, 7rem) 1.5rem 3rem;
+    }
 
-Publications
-Coming soon.
+    h1 {
+      margin: 0 0 1rem;
+      font: 400 clamp(2.5rem, 7vw, 4.5rem)/1.08 Georgia, serif;
+    }
 
-Contact
-john.wildman@newcastle.ac.uk
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .title {
+      font-size: 1.125rem;
+    }
+
+    nav {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      margin: 2.5rem 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    nav a {
+      display: block;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: #fff;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      background: #edf5f2;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    nav strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    nav span {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Professor John Wildman</h1>
+      <p class="title">Peter &amp; Norah Lomas Chair in Economics</p>
+      <p>Newcastle University</p>
+    </header>
+
+    <nav aria-label="Teaching and research">
+      <a href="teaching.html">
+        <strong>Teaching</strong>
+        <span>Course materials and the Stage 1 Statistics Simulation</span>
+      </a>
+      <a href="research.html">
+        <strong>Research</strong>
+        <span>Health economics, labour markets, wellbeing and public policy</span>
+      </a>
+    </nav>
+
+    <p>
+      Email
+      <a href="mailto:john.wildman@newcastle.ac.uk">john.wildman@newcastle.ac.uk</a>
+    </p>
+  </main>
+</body>
+</html>
