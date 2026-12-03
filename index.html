@@ -51,6 +51,35 @@
       margin-top: 1rem;
     }
 
+    .section-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+
+    .section-links a {
+      display: block;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .section-links a:hover {
+      border-color: var(--accent);
+      background: #edf5f2;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
     a {
       color: var(--accent);
       text-underline-offset: 0.2em;
@@ -91,17 +120,8 @@
 }
     
   </style>
-  <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
-  <nav class="site-nav" aria-label="Site navigation">
-    <div class="site-nav-links">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="Research/index.html">Research</a>
-    </div>
-  </nav>
-
   <main>
     
     <header class="profile-header">
@@ -136,6 +156,16 @@
       </p>
     </div>
 
+    <nav class="section-links" aria-label="Teaching and research">
+      <a href="teaching.html">Teaching</a>
+      <a href="Research/index.html">Research</a>
+    </nav>
+
+    <p class="profile-links">
+      <a href="https://www.ncl.ac.uk/business/people/profile/johnwildman.html">Newcastle University profile</a>
+      <a href="https://orcid.org/0000-0001-6759-4948">ORCID 0000-0001-6759-4948</a>
+      <a href="https://scholar.google.com/citations?user=wec9D_AAAAAJ&amp;hl=en">Google Scholar</a>
+    </p>
     <p>
       Email
       <a href="mailto:john.wildman@newcastle.ac.uk">john.wildman@newcastle.ac.uk</a>
