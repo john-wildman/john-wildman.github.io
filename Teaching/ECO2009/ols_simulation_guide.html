@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use the OLS Simulations | ECO2009</title>
+  <link rel="stylesheet" href="../../site-nav.css">
+  <style>
+    body {
+      margin: 0;
+      border-top: 6px solid #145c57;
+      background: #f8f7f3;
+      color: #17252c;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 7vw, 5rem) 1.5rem 3rem;
+    }
+
+    h1 {
+      margin-top: 0;
+      font: 400 clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif;
+    }
+
+    h2 { margin-top: 2rem; }
+    ol { padding-inline-start: 1.75rem; }
+    li + li { margin-top: 0.75rem; }
+
+    a {
+      color: #145c57;
+      text-underline-offset: 0.2em;
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../../teaching.html">Teaching</a>
+      <a href="../../Research/index.html">Research</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>How to Use the OLS Simulations</h1>
+    <p><a href="ECO2009%20OLS%20Examples.html">Open the OLS Simulations</a></p>
+
+    <h2>Introduction</h2>
+    <p>
+      These examples show how ordinary least squares (OLS) works using
+      fictional household data. The first pages use a simple regression of
+      annual household net saving on annual disposable income, both measured
+      in thousands of pounds. The population income slope, the marginal
+      propensity to save, is β₁ = 0.20.
+      In this model, £1,000 more income is associated with £200 more expected
+      net saving. For a given set of settings, the simulation holds the income
+      values (X) fixed across repeated samples. Fixing X makes it easier to see
+      how the errors cause the fitted
+      slope to vary. If X were also redrawn, we would see similar patterns under
+      the same regression assumptions, though the exact spread of the estimates
+      could change with the spread of income in each sample.
+    </p>
+    <p>
+      <strong>About the seed.</strong> A seed sets the starting point of the
+      random number generator. Restarting the same exercise with the same
+      settings reproduces the same sequence of simulated samples. This lets
+      you replay the exercise and compare your results with someone else's.
+    </p>
+    <ol>
+      <li><strong>Draw and estimate.</strong> Draw one sample and fit the saving regression. Compare the fitted line with the population line, then examine the coefficient estimates, standard errors and two-sided t-test for the income slope.</li>
+      <li><strong>Repeated sampling.</strong> Draw many samples and fit a slope for each one. Compare the mean and standard deviation of the simulated slopes with the theoretical expected value and standard error.</li>
+      <li><strong>Different combinations.</strong> Compare nine precomputed histograms across sample sizes and combinations of error variance and income spread. The true slope is the same throughout. The spread of the estimates changes.</li>
+      <li><strong>Bias and consistency.</strong> Compare OLS, OLS + 0.5, OLS + 1/n, and OLS using only the first ten households. See which estimators are centred on the true slope and which concentrate around it as the sample size grows.</li>
+      <li><strong>Efficiency.</strong> Compare OLS with another linear unbiased estimator that uses different weights on the same observations. The Gauss–Markov assumptions explain why OLS has the smaller sampling variance in this example.</li>
+      <li><strong>Non-normality and asymptotics.</strong> Compare precomputed results for normal and skewed errors while holding the error variance and income design fixed at each sample size. Examine the shape of the slope distribution and how often nominal 95% confidence intervals contain the true slope.</li>
+      <li><strong>Multiple regression.</strong> Add age and housing costs to the saving model. Use the Frisch–Waugh–Lovell theorem to recover the fitted income coefficient from a regression of saving on the part of income left after controlling for age and housing costs.</li>
+      <li><strong>Omitted variable bias.</strong> Fit two regressions to the same sample, one with housing costs and one without. Use an auxiliary regression to see how the relationship between income and housing costs, conditional on age, helps explain the change in the fitted income coefficient.</li>
+    </ol>
+
+    <h2>How to Use</h2>
+    <p>
+      Use these exercises alongside the ECO2009 lecture notes. Compare the
+      theoretical predictions from the population model with the empirical
+      results from simulated samples.
+    </p>
+    <ol>
+      <li>
+        <strong>Draw and estimate</strong>
+        <ul>
+          <li><strong>Top left.</strong> The population regression model gives the true intercept and slope that OLS tries to estimate.</li>
+          <li><strong>Bottom left.</strong> The population plot shows the regression line and the spread of possible saving outcomes at each income level. The simulation holds income fixed and generates a fresh, independent normal error at each income value. The errors have mean zero and the same variance σ² at every income level, so they are homoskedastic.</li>
+          <li><strong>Bottom right.</strong> The sample plot shows the generated observations and the population regression line. Click <strong>Estimate</strong> to add the fitted sample regression line.</li>
+          <li><strong>Top right.</strong> The table reports the estimated OLS intercept and slope and their standard errors.</li>
+        </ul>
+        <p>
+          At the bottom, a two-sided t-test compares the estimated income
+          slope with the null value β₁ = 0.20, taking its standard error into
+          account. Here we know 0.20 is the true population value. In an
+          applied regression, the true value is usually unknown and the null
+          value is a claim we want to test.
+        </p>
+        <p>
+          Start with a small sample size n, high error variance σ² and low
+          income (X) variance. Click <strong>Draw sample</strong> and then
+          <strong>Estimate</strong>. These settings give the least precise
+          slope estimates. Increase n first, keeping the other settings fixed.
+          Then change the error variance and the income variance one at a time.
+          Draw and estimate again after each change and compare the standard
+          errors and fitted lines.
+        </p>
+      </li>
+      <li>
+        <strong>Repeated sampling</strong>
+        <p>
+          The population model is the same as on page 1. Each replication fits
+          OLS to a fresh sample and adds one slope estimate to the histogram.
+          The histogram approximates the continuous sampling distribution of
+          the OLS slope. Compare the empirical mean and standard deviation of
+          the simulated slopes with the theoretical expected value and standard
+          error from the finite-sample OLS results in the lecture notes.
+        </p>
+        <p>
+          <strong>Which standard error?</strong> The empirical standard
+          deviation is calculated across the simulated slopes. The theoretical
+          standard error is the model's prediction of that spread, calculated
+          using the known error variance σ² and the fixed income values.
+          The regression on page 1 reports a third quantity: an estimate of
+          that same standard error based on the residuals from a single sample.
+          This estimate can vary from sample to sample.
+        </p>
+        <p>
+          Try <strong>Restart and watch 50 samples</strong> and then
+          <strong>Add 1,000 draws</strong>. Repeat with different values of n,
+          error variance σ² and income (X) variance. Compare the centre and
+          spread of the histograms and see how closely the empirical results
+          match the theoretical predictions.
+        </p>
+      </li>
+      <li>
+        <strong>Different combinations</strong>
+        <p>
+          This page is non-interactive and shows nine precomputed histograms.
+          Compare the columns for n = 20, 100 and 1,000 within a row. Across
+          rows, both error variance σ² and income (X) variance change, and
+          the axes can differ. Use the reported theoretical standard errors
+          and empirical standard deviations to compare spread across rows.
+        </p>
+      </li>
+      <li>
+        <strong>Bias and consistency</strong>
+        <p>
+          This interactive page compares four estimators of the same population
+          slope, β₁ = 0.20, using the population model from page 1.
+        </p>
+        <ol start="14">
+          <li><strong>OLS.</strong> Unbiased and consistent.</li>
+          <li><strong>OLS + 0.5.</strong> Biased and inconsistent. It concentrates around 0.70 as n grows.</li>
+          <li><strong>OLS + 1/n.</strong> Biased at every finite n and consistent because the bias and variance tend to zero.</li>
+          <li><strong>OLS using the first ten households.</strong> Unbiased but inconsistent. The income values for those ten households stay fixed and the estimator ignores the extra observations as n grows.</li>
+        </ol>
+        <p>
+          Try different combinations of n, error variance σ² and income (X)
+          variance. Compare the empirical means and standard deviations with
+          the theoretical results. To see how consistency works, hold both
+          variance settings fixed and increase n, using the same number of
+          replications each time. Notice which estimates concentrate around
+          0.20 as n increases.
+        </p>
+      </li>
+      <li>
+        <strong>Efficiency</strong>
+        <p>
+          This page illustrates the Gauss–Markov theorem. OLS and the alternative
+          estimator are both linear and unbiased for the income slope. They use
+          the same observations in each replication and assign them different
+          weights. Under the Gauss–Markov assumptions, OLS has the smallest
+          conditional variance among linear unbiased estimators. The alternative
+          used here has a larger theoretical variance.
+        </p>
+        <p>
+          Try different combinations of sample size n, error variance σ² and
+          income (X) variance. Use <strong>Restart and watch 50 samples</strong>
+          or <strong>Add 1,000 draws</strong> and compare the two distributions.
+          Both are centred on β₁ = 0.20 in theory. Compare their horizontal
+          spread and check the empirical variance ratio against the theoretical
+          ratio. In any one draw, either estimate can be closer to 0.20.
+          Efficiency concerns variability across repeated samples.
+        </p>
+      </li>
+      <li>
+        <strong>Non-normality and asymptotics</strong>
+        <p>
+          This page relaxes the normality assumption from MLR.6 in the lecture
+          notes. Here you see the effect in a simple regression. Switch between
+          normal, moderately skewed (exponential) and strongly skewed (lognormal)
+          errors. The page displays precomputed results. Each figure shows
+          repeated sampling at one sample size. At a given n, the error variance
+          σ² and the income values are the same across all three error distributions.
+        </p>
+        <p>
+          Compare the shape of the simulated slope distributions with the normal
+          reference, and compare their empirical means and standard deviations
+          with the theoretical expected slope and standard error. Changing the
+          error distribution can change the shape and the coverage of the usual
+          95% confidence interval in small samples. Compare the coverage with
+          95% and the false rejection rate with 5%, then see what happens as n
+          increases. Simulation results can fluctuate across sample sizes.
+        </p>
+      </li>
+      <li>
+        <strong>Multiple regression</strong>
+        <p>
+          The saving model now includes income, age and housing costs. The graphs
+          focus on the income coefficient β₁, the marginal propensity to save
+          holding age and housing costs fixed. Graph 24 shows a two-dimensional
+          slice of the population model at age 45 and annual housing costs of
+          £15,000. The shaded band shows where approximately 95% of saving
+          outcomes fall at each income level, given the normally distributed errors.
+        </p>
+        <p>
+          Click <strong>Draw sample</strong> and then <strong>Estimate</strong>.
+          Graph 25 shows sample saving adjusted to the same age and housing
+          costs, along with the fitted line. Find the estimated income coefficient
+          β̂₁ in the full regression table above the graph. It is the slope of
+          the fitted line in Graph 25.
+        </p>
+        <p>
+          Below the graphs, the auxiliary regression of income on age and housing
+          costs produces income residuals. These capture the variation in income
+          left after accounting for the two controls. Compare the coefficient from
+          regressing net saving on those residuals with β̂₁ in the full regression.
+          The Frisch–Waugh–Lovell theorem explains why the two coefficients agree.
+        </p>
+      </li>
+      <li>
+        <strong>Omitted variable bias</strong>
+        <p>
+          Page 7 fits the full saving model. Here you also fit a shorter regression
+          that leaves out housing costs while keeping income and age. Housing costs
+          affect saving and are related to the included regressors in this design.
+          Once housing is omitted, its effect enters the error term and violates
+          MLR.4, the zero conditional mean assumption for the shorter model.
+        </p>
+        <p>
+          Click <strong>Draw sample</strong> and then <strong>Estimate</strong>.
+          Panels 1 and 2 fit the full and shorter models to the same sample.
+          Panel 3 regresses housing costs on income and age. Panel 4 uses the
+          auxiliary income coefficient to explain the expected bias in the short
+          regression's income slope and the difference between the two fitted
+          income slopes in that sample. Compare those quantities as you redraw
+          the saving errors.
+        </p>
+        <p>
+          Compare the intercept and age coefficient as well. Bias in an included
+          slope depends on how the omitted variable relates to that regressor
+          after accounting for the other controls. Try a larger n. The estimates
+          can become more precise while the income slope remains centred away
+          from the true β₁ = 0.20. The omitted-variable estimator is inconsistent
+          for β₁ when the omitted-variable bias persists as n grows.
+        </p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

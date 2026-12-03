@@ -51,45 +51,14 @@
       margin-top: 1rem;
     }
 
-    nav {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-      margin: 2.5rem 0;
-    }
-
     a {
       color: var(--accent);
       text-underline-offset: 0.2em;
     }
 
-    nav a {
-      display: block;
-      padding: 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: 0.5rem;
-      background: #fff;
-    }
-
-    nav a:hover {
-      border-color: var(--accent);
-      background: #edf5f2;
-    }
-
     a:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 4px;
-    }
-
-    nav strong {
-      display: block;
-      font-size: 1.15rem;
-    }
-
-    nav span {
-      display: block;
-      margin-top: 0.25rem;
-      color: var(--muted);
     }
 
     .profile-header {
@@ -122,8 +91,17 @@
 }
     
   </style>
+  <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="Research/index.html">Research</a>
+    </div>
+  </nav>
+
   <main>
     
     <header class="profile-header">
@@ -157,11 +135,6 @@
         <a href="https://onlinelibrary.wiley.com/journal/10991050"><em>Health Economics</em></a>.
       </p>
     </div>
-
-    <nav aria-label="Teaching and research">
-  <a href="teaching.html"><strong>Teaching</strong></a>
-  <a href="Research/index.html"><strong>Research</strong></a>
-</nav>
 
     <p>
       Email

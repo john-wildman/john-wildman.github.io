@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use the Sampling Distribution Simulation | ECO1007</title>
+  <link rel="stylesheet" href="../../site-nav.css">
+  <style>
+    body {
+      margin: 0;
+      border-top: 6px solid #145c57;
+      background: #f8f7f3;
+      color: #17252c;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 7vw, 5rem) 1.5rem 3rem;
+    }
+
+    h1 {
+      margin-top: 0;
+      font: 400 clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif;
+    }
+
+    h2 {
+      margin-top: 2rem;
+    }
+
+    a {
+      color: #145c57;
+      text-underline-offset: 0.2em;
+    }
+
+    ol {
+      padding-inline-start: 1.75rem;
+    }
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+
+    .steps ol {
+      list-style-type: lower-alpha;
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../../teaching.html">Teaching</a>
+      <a href="../../Research/index.html">Research</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>How to Use the Sampling Distribution Simulation</h1>
+    <p><a href="sampling_simulation_ECO1007.html">Open the Sampling Distribution Simulation</a></p>
+
+    <h2>Introduction</h2>
+    <p>
+      This simulation lets you observe the sampling distribution of the sample mean.
+      It repeatedly draws random samples from a fixed population, with replacement,
+      and calculates one mean for each sample. Sampling with replacement means each
+      draw is independent and the same individual can be drawn again. The simulation
+      illustrates the <strong>Expected Value of the Sample Mean</strong>,
+      E[X̄] = μ, and lets you compare the theoretical mean and standard deviation
+      of the sampling distribution with their simulated counterparts. The lecture
+      notes use X̄ for the sample mean as a random variable and x̄ for its value
+      in a particular sample. The sampling variance is Var(X̄) = σ²/n, so the
+      standard error of X̄ is σ/√n.
+    </p>
+    <p>The simulation has four pages.</p>
+    <ol>
+      <li><strong>Repeated Sampling.</strong> Draw samples interactively to see how the sampling distribution of the sample mean builds up, one mean at a time.</li>
+      <li><strong>Sample Size.</strong> Compare precomputed results to see how sample size affects the sampling distribution.</li>
+      <li><strong>Bias &amp; Consistency.</strong> Compare the simulated sampling distributions of four estimators of the population mean.</li>
+      <li><strong>Efficiency &amp; Standard Errors.</strong> Compare two unbiased estimators of the population mean with different variances and see how estimated standard errors vary across samples.</li>
+    </ol>
+
+    <p>
+      The population is fictional and designed for teaching. Ages are whole numbers
+      from 0 to 90. In this population, 22% are aged 0–19, 58% are aged 20–64,
+      and 20% are aged 65–90. Each age is equally likely within its band. The
+      population mean is <strong>μ = 41.95 years</strong> and the population
+      standard deviation is <strong>σ ≈ 24.51 years</strong>.
+    </p>
+    <p>
+      <strong>About the seed.</strong> The simulation uses a fixed starting point
+      for its random number generator. Restarting with the same sample size
+      reproduces the same sequence of samples. You can replay the activity and
+      see exactly how the first few sample means build the histogram. The seed
+      makes the exercise reproducible and is optional for illustrating the
+      sampling distribution.
+    </p>
+
+    <h2>How to Use</h2>
+    <p>Use these instructions alongside the Lecture Notes.</p>
+    <ol class="steps">
+      <li>
+        <strong>Repeated Sampling</strong>
+        <p>Start here.</p>
+        <ol>
+          <li>
+            Set the sample size to <strong>n = 1</strong> and click
+            <strong>Draw one sample</strong>. This randomly selects one
+            individual from the population shown in Graphic 01. Graphic 02
+            marks that individual's age, which is also the observed sample mean x̄ at
+            n = 1. Graphic 03 shows a histogram of the sample means collected
+            so far. With one draw it contains a single mean. As you collect
+            more means, the histogram shows how often different ages occur
+            and approximates the probability mass function of the sample mean
+            at n = 1.
+            <p>
+              Note the displayed expected value, E[X̄] = 41.95 years, and
+              compare it with the one simulated sample mean. The theoretical
+              standard deviation of the sample mean is σ/√n ≈ 24.51 years
+              at n = 1. With only one replication, there is no empirical
+              estimate of that standard deviation yet.
+            </p>
+          </li>
+          <li>
+            Keep n = 1 and click <strong>Restart and watch 50 samples</strong>.
+            This starts a fresh run of 50 replications, each with one
+            individual. Graphic 02 marks the latest sample mean. Graphic 03
+            shows the histogram of all the sample means collected in the run.
+            Record the mean of the 50 simulated sample means and the empirical
+            standard deviation shown under Graphic 03. Compare them with the
+            theoretical values from step a.
+          </li>
+          <li>
+            Click <strong>Add 1,000 samples</strong>. Compare the shape of
+            Graphic 03 with the population distribution in Graphic 01. At
+            n = 1, each sample mean is an individual's age, so its theoretical
+            sampling distribution is the population distribution. With more
+            replications, the simulated histogram should resemble it more closely.
+          </li>
+          <li>
+            Repeat the same sequence of clicks for <strong>n = 10</strong>,
+            then <strong>n = 100</strong> and <strong>n = 1,000</strong> (shown
+            as 1000 in the selector). Compare
+            the shape and spread of Graphic 03 across sample sizes. For each
+            sample size, compare the mean of the simulated means with
+            E[X̄] = μ and the empirical standard deviation with σ/√n.
+            Notice how the distribution becomes more concentrated around μ
+            as n increases.
+          </li>
+        </ol>
+      </li>
+      <li>
+        <strong>Sample Size</strong>
+        <p>
+          This page is non-interactive. It shows theoretical and precomputed
+          simulated results for n = 25, 100 and 400. Each histogram uses
+          10,000 replications, and all three use the same axes. As you move from Graphic 04 to
+          Graphic 06, compare the centre and spread of the histograms and
+          see how closely the simulated standard deviations match the
+          theoretical values. What happens to the standard deviation each
+          time the sample size quadruples?
+        </p>
+      </li>
+      <li>
+        <strong>Bias and Consistency</strong>
+        <p>
+          The four estimators below all target the population mean μ and use
+          the same sample in each replication. The last three illustrate how
+          an estimator's bias and spread can behave as the sample size grows.
+          An unbiased estimator has expected value μ. A consistent estimator
+          gets arbitrarily close to μ with probability approaching one as n grows.
+        </p>
+        <ul>
+          <li><strong>Graphic 07 — Sample mean.</strong> Unbiased and consistent. The distribution is centred at μ and its standard deviation shrinks as n increases.</li>
+          <li><strong>Graphic 08 — Sample mean + 8.</strong> Biased and inconsistent. Its distribution narrows around μ + 8 as n increases.</li>
+          <li><strong>Graphic 09 — Sample mean + 40/n.</strong> Biased for every finite n and consistent. The bias is 8 years at n = 5 and 0.1 years at n = 400. Both the bias and the spread shrink as n increases.</li>
+          <li><strong>Graphic 10 — First person's age.</strong> Unbiased but inconsistent. Its distribution is centred at μ and retains the spread of the population because it uses just one observation at every sample size.</li>
+        </ul>
+        <ol>
+          <li>
+            Set <strong>n = 5</strong> and click <strong>Draw one sample</strong>.
+            Each graphic receives one estimate. Graphics 08 and 09 give the
+            same estimate at this sample size because 40/5 = 8.
+          </li>
+          <li>
+            Click <strong>Restart and watch 50 samples</strong>, then compare
+            the simulated means and empirical standard deviations with the
+            predictions above. Click <strong>Add 1,000 samples</strong> and
+            compare again. Use the horizontal spread to judge variability,
+            since the vertical scales can differ across graphics. The first
+            three estimators have the same theoretical standard deviation,
+            σ/√n, because adding a constant shifts a distribution without
+            changing its spread. The fourth has standard deviation σ.
+          </li>
+          <li>
+            Repeat at <strong>n = 400</strong>, using the same number of
+            replications. Check which distributions concentrate around μ,
+            which concentrates around μ + 8, and which stays spread out.
+          </li>
+        </ol>
+      </li>
+      <li>
+        <strong>Efficiency and Standard Errors</strong>
+        <p>
+          Efficiency compares the sampling variances of estimators of the same
+          quantity. Here both estimators are unbiased for μ. The blue estimator
+          averages all n observations. The orange estimator averages only the
+          first quarter, rounded down with a minimum of one observation. For
+          n = 100, blue uses 100 observations and orange uses 25. The full-sample
+          mean has the minimum variance among linear unbiased estimators with
+          fixed weights under this independent sampling scheme.
+        </p>
+        <ol>
+          <li>
+            Try <strong>n = 5</strong>, then <strong>n = 100</strong> or
+            <strong>n = 400</strong>. At each sample size, use
+            <strong>Add 1,000 samples</strong> to build up the histograms.
+            <strong>Graphic 11</strong> overlays the two sampling distributions.
+            Compare their centres and horizontal spread. At n = 100, the
+            orange estimator has four times the theoretical variance of the
+            blue estimator, or twice its standard deviation.
+          </li>
+          <li>
+            <strong>Graphic 12</strong> shows the distribution of estimated
+            standard errors for the full-sample mean. Each replication gives
+            one estimate, s/√n, where s is the observed standard deviation of
+            the observations within that sample. Across samples, the estimated
+            standard error is itself a random variable, S/√n. The dashed line
+            marks the theoretical standard error of X̄, σ/√n. Compare the histogram and the
+            mean estimated standard error with that line at small and large
+            sample sizes. The usual estimate s/√n is unavailable at n = 1.
+          </li>
+        </ol>
+        <p>We covered efficiency only briefly in the lectures. This comparison shows what a lower sampling variance looks like in practice.</p>
+      </li>
+    </ol>
+    <p>
+      Experiment with the controls and compare what you expect with what you
+      observe. Increasing the number of replications makes the simulated
+      histogram clearer. Increasing the sample size changes the distribution
+      itself. In this example, the central limit theorem explains why the
+      sampling distribution of the sample mean is approximately normal for
+      large n. That approximation underpins familiar methods for constructing
+      confidence intervals and testing hypotheses about the population mean.
+    </p>
+  </main>
+</body>
+</html>
